@@ -1,0 +1,51 @@
+---
+- name: Refuse root as AFP user
+  ansible.builtin.assert:
+    that: afp_user != "root"
+    fail_msg: "afp_user must not be root: the role would change its shell and home"
+    quiet: true
+
+- name: Create restricted user for Netatalk
+  become: true
+  ansible.builtin.user:
+    name: "{{ afp_user }}"
+    password: "{{ afp_user_password | default(omit) }}"
+    system: true
+    shell: /usr/sbin/nologin
+    home: "{{ afp_share_path }}"
+    create_home: false
+    state: present
+
+- name: Install netatalk
+  become: true
+  ansible.builtin.apt:
+    name: netatalk
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Create afp path if not exists
+  become: true
+  ansible.builtin.file:
+    path: "{{ afp_share_path }}"
+    state: directory
+    owner: "{{ afp_share_owner }}"
+    group: "{{ afp_share_group }}"
+    mode: "{{ afp_share_mode }}"
+
+- name: Configure AFP
+  become: true
+  ansible.builtin.template:
+    src: afp.conf.j2
+    dest: /etc/netatalk/afp.conf
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Restart netatalk
+
+- name: Ensure netatalk is started and enabled
+  become: true
+  ansible.builtin.service:
+    name: netatalk
+    state: started
+    enabled: true

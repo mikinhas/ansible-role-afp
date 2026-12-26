@@ -1,0 +1,20 @@
+---
+galaxy_info:
+  role_name: afp
+  namespace: mikinhas
+  author: Michael MACHADO
+  description: Install netatalk and configure an AFP share
+  license: MIT
+  min_ansible_version: "2.10"
+  platforms:
+    - name: Debian
+      versions:
+        - trixie
+    - name: Ubuntu
+      versions:
+        - noble
+  galaxy_tags:
+    - afp
+    - netatalk
+    - fileserver
+dependencies: []

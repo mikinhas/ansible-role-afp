@@ -1,0 +1,15 @@
+---
+afp_user: afp
+# Hashed password for afp_user (e.g. "{{ 'secret' | password_hash('sha512') }}"); unset = no password
+# afp_user_password:
+
+afp_share: test
+afp_share_path: /srv/afp
+afp_share_owner: "{{ afp_user }}"
+afp_share_group: "{{ afp_user }}"
+afp_share_mode: "0755"
+
+# Value of "valid users" in afp.conf: space separated users and/or @groups
+afp_valid_users: "{{ afp_user }}"
+afp_file_permissions: "0775"
+afp_directory_permissions: "0775"

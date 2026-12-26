@@ -1,0 +1,6 @@
+---
+- name: Restart netatalk
+  become: true
+  ansible.builtin.service:
+    name: netatalk
+    state: restarted
